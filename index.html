@@ -448,6 +448,138 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #080f0c; }
     ::-webkit-scrollbar-thumb { background: #1B4D3E; border-radius: 3px; }
+
+    /* ── QUICK LINK ACTION CARDS ──────────────────── */
+    .sw-quick-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.4rem 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--cream-mid);
+      border-left: 3px solid var(--pine-main);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+                  border-left-color 0.2s ease, background 0.2s ease;
+    }
+    .sw-quick-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(27,77,62,0.1);
+      border-left-color: var(--gold-main);
+      background: var(--cream-light);
+    }
+    .sw-qc-icon-wrap {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pine-main), #3d9478);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(27,77,62,0.24);
+      transition: transform 0.2s ease;
+    }
+    .sw-quick-card:hover .sw-qc-icon-wrap { transform: scale(1.08); }
+    .sw-qc-icon { width: 20px; height: 20px; color: #fff; stroke-width: 1.75; }
+    .sw-qc-text {
+      flex: 1;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .sw-qc-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+      color: var(--pine-deep); line-height: 1.2;
+    }
+    .sw-qc-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300; font-size: 0.72rem;
+      color: var(--cream-400); letter-spacing: 0.02em;
+    }
+    .sw-qc-arrow {
+      width: 16px; height: 16px;
+      color: var(--cream-400); flex-shrink: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .sw-quick-card:hover .sw-qc-arrow {
+      color: var(--gold-main);
+      transform: translateX(3px);
+    }
+
+    /* ── EVENT CARDS ──────────────────────────────── */
+    .sw-event-card {
+      background: var(--white);
+      border: 1px solid var(--cream-mid);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sw-event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(27,77,62,0.11);
+    }
+    .sw-event-date-block {
+      background: linear-gradient(135deg, var(--pine-main), #225f4d);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: baseline; gap: 0.5rem;
+    }
+    .sw-event-month {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300; font-size: 0.7rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+    .sw-event-day {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400; font-size: 2.5rem;
+      color: #fff; line-height: 1;
+    }
+    .sw-event-body {
+      padding: 1.25rem 1.5rem 0.75rem;
+      flex: 1;
+    }
+    .sw-event-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500; font-size: 0.6rem;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-main); margin-bottom: 0.5rem;
+    }
+    .sw-event-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600; font-size: 1.2rem;
+      color: var(--pine-deep); line-height: 1.3; margin-bottom: 0.5rem;
+    }
+    .sw-event-meta {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300; font-size: 0.75rem;
+      color: var(--cream-400); line-height: 1.5;
+    }
+    .sw-event-learn-more {
+      display: flex; align-items: center; gap: 5px;
+      margin: 0.75rem 1.5rem 1.25rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--pine-main); text-decoration: none;
+      width: fit-content;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .sw-event-learn-more:hover {
+      color: var(--gold-main);
+      border-bottom-color: var(--gold-main);
+    }
+
+    /* ── RESPONSIVE GRIDS ─────────────────────────── */
+    @media (max-width: 768px) {
+      #quick-links [style*="grid-template-columns:repeat(3"],
+      #events [style*="grid-template-columns:repeat(3"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      #events [style*="grid-template-columns:repeat(3"] {
+        grid-template-columns: repeat(2,1fr) !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -639,43 +771,131 @@
 
 
   <!-- ============================================================
-       ACTION BAR — Utility Quick Links
+       QUICK LINKS GRID — 3 Action Cards
   ============================================================ -->
-  <div id="action-bar" class="py-5 px-6">
+  <section id="quick-links" style="background:var(--white); border-bottom:1px solid var(--cream-mid); padding:3.5rem 1.5rem;">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
 
-        <!-- Pay Utilities -->
-        <a href="#" class="action-btn w-full sm:w-auto justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
-          </svg>
-          Pay Utilities
+      <p style="font-size:0.65rem; letter-spacing:0.28em; text-transform:uppercase; font-weight:500; color:var(--pine-main); text-align:center; margin-bottom:2rem; font-family:'DM Sans',sans-serif;">City Services</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem;">
+
+        <!-- Card 1: Pay Utilities -->
+        <!-- ── EDIT: Replace href="#" with actual utility portal URL ── -->
+        <a href="#" target="_blank" rel="noopener" class="sw-quick-card fade-up" style="transition-delay:0.05s">
+          <div class="sw-qc-icon-wrap">
+            <i data-lucide="credit-card" class="sw-qc-icon"></i>
+          </div>
+          <div class="sw-qc-text">
+            <span class="sw-qc-title">Pay Utilities</span>
+            <span class="sw-qc-sub">Online payment portal</span>
+          </div>
+          <i data-lucide="arrow-right" class="sw-qc-arrow"></i>
         </a>
 
-        <div class="hidden sm:block w-px h-8" style="background: var(--cream-mid);"></div>
-
-        <!-- Report a Pothole -->
-        <a href="#" class="action-btn w-full sm:w-auto justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-          </svg>
-          Report a Pothole
+        <!-- Card 2: Community Calendar -->
+        <a href="#events" class="sw-quick-card fade-up" style="transition-delay:0.12s">
+          <div class="sw-qc-icon-wrap">
+            <i data-lucide="calendar-days" class="sw-qc-icon"></i>
+          </div>
+          <div class="sw-qc-text">
+            <span class="sw-qc-title">Community Calendar</span>
+            <span class="sw-qc-sub">Upcoming city events</span>
+          </div>
+          <i data-lucide="arrow-right" class="sw-qc-arrow"></i>
         </a>
 
-        <div class="hidden sm:block w-px h-8" style="background: var(--cream-mid);"></div>
-
-        <!-- Public Records -->
-        <a href="#" class="action-btn w-full sm:w-auto justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-          </svg>
-          Public Records
+        <!-- Card 3: Contact City Hall -->
+        <a href="#contact" class="sw-quick-card fade-up" style="transition-delay:0.19s">
+          <div class="sw-qc-icon-wrap">
+            <i data-lucide="landmark" class="sw-qc-icon"></i>
+          </div>
+          <div class="sw-qc-text">
+            <span class="sw-qc-title">Contact City Hall</span>
+            <span class="sw-qc-sub">Send us a message</span>
+          </div>
+          <i data-lucide="arrow-right" class="sw-qc-arrow"></i>
         </a>
 
       </div>
     </div>
-  </div>
+  </section>
+
+
+  <!-- ============================================================
+       EVENTS SECTION — Upcoming in Swainsboro
+  ============================================================ -->
+  <section id="events" style="background:var(--cream-light); padding:5rem 1.5rem;">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center fade-up" style="margin-bottom:3rem;">
+        <p class="section-label mb-3" style="color:var(--pine-main);">What's Happening</p>
+        <span class="gold-rule mb-5 block"></span>
+        <h2 class="font-display" style="font-size:clamp(2rem,4vw,2.75rem); font-weight:300; color:var(--pine-dark); line-height:1.15;">
+          Upcoming in <em class="font-semibold" style="color:var(--pine-main);">Swainsboro</em>
+        </h2>
+      </div>
+
+      <!-- 3-Column Event Cards -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem;">
+
+        <!-- ── EDIT: Replace with real Swainsboro event details ── -->
+
+        <!-- Event 1 -->
+        <div class="sw-event-card fade-up" style="transition-delay:0.08s">
+          <div class="sw-event-date-block">
+            <span class="sw-event-month">Jul</span>
+            <span class="sw-event-day">15</span>
+          </div>
+          <div class="sw-event-body">
+            <p class="sw-event-tag">City Council</p>
+            <h3 class="sw-event-title">Swainsboro City Council Regular Meeting</h3>
+            <p class="sw-event-meta">6:00 PM · Swainsboro City Hall</p>
+          </div>
+          <a href="#" class="sw-event-learn-more">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="sw-event-card fade-up" style="transition-delay:0.16s">
+          <div class="sw-event-date-block">
+            <span class="sw-event-month">Jul</span>
+            <span class="sw-event-day">24</span>
+          </div>
+          <div class="sw-event-body">
+            <p class="sw-event-tag">Community</p>
+            <h3 class="sw-event-title">Downtown Community Farmers Market</h3>
+            <p class="sw-event-meta">8:00 AM · Pine Tree Festival Grounds</p>
+          </div>
+          <a href="#" class="sw-event-learn-more">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="sw-event-card fade-up" style="transition-delay:0.24s">
+          <div class="sw-event-date-block">
+            <span class="sw-event-month">Aug</span>
+            <span class="sw-event-day">09</span>
+          </div>
+          <div class="sw-event-body">
+            <p class="sw-event-tag">Annual Festival</p>
+            <h3 class="sw-event-title">Pine Tree Festival Planning Committee</h3>
+            <p class="sw-event-meta">10:00 AM · Swainsboro Recreation Center</p>
+          </div>
+          <a href="#" class="sw-event-learn-more">
+            Learn More
+            <i data-lucide="chevron-right" style="width:13px;height:13px;"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
 
   <!-- ============================================================
@@ -967,7 +1187,12 @@
     window.addEventListener('load', () => {
       document.querySelectorAll('#hero .fade-up').forEach(el => el.classList.add('visible'));
     });
+
+    lucide.createIcons();
   </script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"
+          onload="lucide.createIcons()"></script>
 
 </body>
 </html>
